@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tajný terminál</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #071426, #102d4c);
+  color: #f5f0df;
+}
+.container {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  background: #091a2d;
+  border: 1px solid #c5a45b;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 15px 40px #0008;
+}
+h1{text-align:center;color:#e4c477}
+.subtitle{text-align:center;color:#aebdd0}
+.panel{background:#10243b;padding:20px;border-radius:12px;margin:20px 0;line-height:1.6}
+h2{color:#e4c477;font-size:19px}
+input{width:100%;padding:14px;margin:8px 0;background:#030b15;border:1px solid #64748b;border-radius:8px;color:white;font-size:18px;text-align:center;letter-spacing:3px}
+button{width:100%;padding:14px;background:#c5a45b;color:#071426;font-weight:bold;border:0;border-radius:8px;cursor:pointer;margin-top:10px}
+button:hover{background:#e4c477}
+.result{padding:14px;margin-top:12px;border-radius:8px;background:#030b15;min-height:45px;line-height:1.6;text-align:center}
+.hidden{display:none}
+.success{text-align:center;border:1px solid #c5a45b;background:#10243b;padding:25px;border-radius:12px}
+.success h2{font-size:27px}
+.big{font-size:25px;color:#e4c477;letter-spacing:3px;font-weight:bold}
+.back{display:block;text-align:center;color:#e4c477;margin-top:25px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Bezpečnostní terminál</h1>
+<p class="subtitle">ROLE 04 – OPERÁTOR SYSTÉMU</p>
+
+<div class="panel">
+<p>Byl nalezen poslední zabezpečený terminál. Systém vyžaduje dva údaje získané během vyšetřování.</p>
+<h2>ÚKOL 1 – PŘÍSTUPOVÝ KÓD</h2>
+<p>Otevři terminál čtyřmístným.</p>
+<input id="code" maxlength="4" inputmode="numeric" placeholder="ČTYŘMÍSTNÝ KÓD">
+<button onclick="checkCode()">OVĚŘIT KÓD</button>
+<div class="result" id="result1">Systém čeká na přístupový kód...</div>
+</div>
+
+<div class="panel hidden" id="task2">
+<h2>DEKODÉR</h2>
+<p>Bylo nalezeno přístupové heslo: BOROVICE-1234</p>
+<p>Zadávej zakódované zprávy:</p>
+<input id="word" placeholder="TAJNÝ ČÍSELNÝ KÓD" style="letter-spacing:1px">
+<button onclick="finish()">Dekódovat</button>
+<div class="result" id="result2">Čekám na potvrzení...</div>
+</div>
+
+<div class="panel hidden" id="final">
+<div class="success">
+<h2>PŘÍSTUP POVOLEN</h2>
+<hr style="border-color:#52647a">
+<h2><strong>POKLAD JE NA TERASE</strong></h2>
+<p style="color:#e4c477">Dokázali jste rozluštit všechny šifry. Veselé Vánoce! 🎄</p>
+</div>
+</div>
+
+<a href="index.html" class="back">← Zpět na hlavní stránku</a>
+</div>
+
+<script>
+function normalize(s){
+return s.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+function checkCode(){
+let code=document.getElementById("code").value.trim();
+if(code==="0541"){
+document.getElementById("result1").innerText="KÓD PŘIJAT. První bezpečnostní vrstva byla prolomena.";
+document.getElementById("task2").classList.remove("hidden");
+}else{
+document.getElementById("result1").innerText="PŘÍSTUP ZAMÍTNUT. Zkontroluj čtyřmístný kód.";
+}
+}
+function finish(){
+let word=normalize(document.getElementById("word").value);
+if(word==="9876"){
+document.getElementById("result2").innerText="CÍL POTVRZEN. Všechny bezpečnostní vrstvy byly prolomeny.";
+document.getElementById("final").classList.remove("hidden");
+}
+if(word==="5050"){
+document.getElementById("result2").innerText="VA";}
+else if(word==="4848"){
+document.getElementById("result2").innerText="NO";}
+else if(word==="4848"){
+document.getElementById("result2").innerText="CE";}
+else if(word==="2424"){
+document.getElementById("result2").innerText="12";}
+else if(word==="1818"){
+document.getElementById("result2").innerText="4";}
+else{
+document.getElementById("result2").innerText="XXXX";
+}
+}
+</script>
+</body>
+</html>

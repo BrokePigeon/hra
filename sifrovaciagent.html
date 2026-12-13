@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Šifrovací laboratoř</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #071426, #102d4c);
+  color: #f5f0df;
+}
+.container {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  background: #091a2d;
+  border: 1px solid #c5a45b;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 15px 40px #0008;
+}
+h1{color:#e4c477;text-align:center}
+.subtitle{text-align:center;color:#aebdd0}
+.panel{background:#10243b;padding:20px;border-radius:12px;margin:20px 0;line-height:1.6}
+h2{color:#e4c477;font-size:19px}
+.cipher{text-align:center;letter-spacing:3px;font-size:21px;color:#e4c477;background:#071426;padding:18px;border-radius:8px;overflow-wrap:anywhere}
+input{width:100%;padding:13px;margin:8px 0;background:#071426;border:1px solid #64748b;border-radius:8px;color:white;font-size:16px}
+button{width:100%;padding:13px;background:#c5a45b;color:#071426;font-weight:bold;border:0;border-radius:8px;cursor:pointer;margin-top:8px}
+button:hover{background:#e4c477}
+.result{padding:14px;margin-top:12px;border-radius:8px;background:#071426;min-height:45px;line-height:1.6}
+.hidden{display:none}
+.back{display:block;text-align:center;color:#e4c477;margin-top:25px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Šifrovací laboratoř</h1>
+<p class="subtitle">ROLE 01 – ŠIFROVACÍ AGENT</p>
+
+<div class="panel">
+<p>Zachytili jste starou zprávu. Její autor použil Caesarovu šifru. Každé písmeno posunul o tři místa dopředu.</p>
+<p>Tvým úkolem je posunout každé písmeno o tři místa zpět.</p>
+<h2>ÚKOL 1 – ZACHYCENÁ ZPRÁVA</h2>
+<div class="cipher">DEUDNDGDEUD NOLF VHP</div>
+<p>Zadej rozluštěnou zprávu:</p>
+<input id="answer1" placeholder="Napiš celou zprávu">
+<button onclick="check1()">OVĚŘIT ZPRÁVU</button>
+<div class="result" id="result1">Čekám na odpověď...</div>
+</div>
+
+<div class="panel hidden" id="task2">
+<h2>ÚKOL 2 – ZTRACENÝ ZÁZNAM</h2>
+<p>V archivu se zachoval tento záznam:</p>
+<div class="cipher">2 – 4 – 8 – 16 – ?</div>
+<p>Čísla se řídí jednoduchým pravidlem. Jaké číslo patří na místo otazníku?</p>
+<input id="answer2" placeholder="Zadej další číslo">
+<button onclick="check2()">OVĚŘIT ČÍSLO</button>
+<div class="result" id="result2">Záznam čeká na doplnění...</div>
+</div>
+
+<div class="panel hidden" id="task3">
+<h2>ÚKOL 3 – TŘETÍ INDICIE</h2>
+<p>Najdi skrytý přístupový kód. Tento kód není pro tebe.</p>
+<div class="cipher">V TÉT0 VĚTĚ J5OU UKRYTÉ ČTYŘI ČÍSL1CE.</div>
+<p>Zadej heslo:</p>
+<input id="answer3" placeholder="-----">
+<button onclick="check3()">POTVRDIT</button>
+<div class="result" id="result3">Čekám na správnou odpověď...</div>
+</div>
+
+<div class="panel hidden" id="final">
+<h2>ANALÝZA DOKONČENA</h2>
+<div class="cipher">Kód: 9876</div>
+</div>
+
+<a href="index.html" class="back">← Zpět na hlavní stránku</a>
+</div>
+
+<script>
+function normalize(s){
+return s.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
+}
+function check1(){
+let a=normalize(document.getElementById("answer1").value);
+if(a==="ABRAKADABRA KLIC SEM"){
+document.getElementById("result1").innerText="SPRÁVNĚ! Zpráva odhalila slovo BOROVICE. Pokračuj druhým záznamem.";
+document.getElementById("task2").classList.remove("hidden");
+}else{
+document.getElementById("result1").innerText="Zpráva není správně rozluštěná. Zkus posunout písmena o tři místa zpět.";
+}
+}
+function check2(){
+let a=document.getElementById("answer2").value.trim();
+if(a==="32"){
+document.getElementById("result2").innerText="Správně! Každé číslo je dvojnásobkem předchozího.";
+document.getElementById("task3").classList.remove("hidden");
+}else{
+document.getElementById("result2").innerText="To není správné číslo. Zkus najít pravidlo mezi sousedními čísly.";
+}
+}
+function check3(){
+let a=document.getElementById("answer3").value.trim();
+if(a==="HESLO1"){
+document.getElementById("result3").innerText="Správně! Všechny indicie jsou vyřešeny.";
+document.getElementById("final").classList.remove("hidden");
+}else{
+document.getElementById("result3").innerText="Zkus to znovu. Kolik dní má celý týden?";
+}
+}
+</script>
+</body>
+</html>
