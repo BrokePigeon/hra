@@ -102,7 +102,12 @@ document.getElementById("result2").innerText="To není správně. Zkus se podív
 }
 function checkWord(){
 let a=normalize(document.getElementById("word").value);
+
 if(a==="KEMP"){
+document.getElementById("result3").innerText="Správně! Slovo kemp je v angličtině jediné, které nezačíná na písmeno T.";
+document.getElementById("final").classList.remove("hidden");
+}
+else if(a==="CAMP"){
 document.getElementById("result3").innerText="Správně! Slovo kemp je v angličtině jediné, které nezačíná na písmeno T.";
 document.getElementById("final").classList.remove("hidden");
 }else{
