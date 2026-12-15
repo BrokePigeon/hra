@@ -44,9 +44,11 @@ button:hover{background:#e4c477}
 <p class="subtitle">ROLE 01 – ŠIFROVACÍ AGENT</p>
 
 <div class="panel">
-<p>Zachytili jste starou zprávu. Její autor použil Caesarovu šifru. Každé písmeno posunul o tři místa dopředu.</p>
+<p>Zachytili jste starou zprávu. Její autor použil Caesarovu šifru. Každé písmeno posunul o tři místa dopředu podle abecedy).</p>
 <p>Tvým úkolem je posunout každé písmeno o tři místa zpět.</p>
 <h2>ÚKOL 1 – ZACHYCENÁ ZPRÁVA</h2>
+<p>Tahák:</p>
+<h2>ABCDEFGHIJKLMNOPQRSTUVWXYZ</h2>
 <div class="cipher">DEUDNDGDEUD NOLF VHP</div>
 <p>Zadej rozluštěnou zprávu:</p>
 <input id="answer1" placeholder="Napiš celou zprávu">
@@ -110,7 +112,7 @@ if(a==="HESLO1"){
 document.getElementById("result3").innerText="Správně! Všechny indicie jsou vyřešeny.";
 document.getElementById("final").classList.remove("hidden");
 }else{
-document.getElementById("result3").innerText="Zkus to znovu. Kolik dní má celý týden?";
+document.getElementById("result3").innerText="Zkus to znovu.";
 }
 }
 </script>
