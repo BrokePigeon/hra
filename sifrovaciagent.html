@@ -44,6 +44,15 @@ button:hover{background:#e4c477}
 <p class="subtitle">ROLE 01 – ŠIFROVACÍ AGENT</p>
 
 <div class="panel">
+<p>Šifrovací laboratoř je uzamčena.</p>
+<h2>Pro odemčení šifrovací laboratoře musíš správně seřadit čísla, která najdeš napsaná na pokladu.</h2>
+<p>Zadej čísla:</p>
+<input id="answer0" placeholder="--------">
+<button onclick="check0()">ODEMKNOUT</button>
+<div class="result" id="result0">Čekám na odpověď...</div>
+</div>
+
+<div class="panel hidden" id="task1">
 <p>Zachytili jste starou zprávu. Její autor použil Caesarovu šifru. Každé písmeno posunul o tři místa dopředu podle abecedy).</p>
 <p>Tvým úkolem je posunout každé písmeno o tři místa zpět.</p>
 <h2>ÚKOL 1 – ZACHYCENÁ ZPRÁVA</h2>
@@ -87,6 +96,19 @@ button:hover{background:#e4c477}
 <script>
 function normalize(s){
 return s.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
+}
+function check0(){
+    let a = normalize(document.getElementById("answer0").value);
+
+    if(a === "24122026"){
+        document.getElementById("result0").innerText =
+        "SPRÁVNĚ! Šifrovací laboratoř byla odemčena.";
+
+        document.getElementById("task1").classList.remove("hidden");
+    } else {
+        document.getElementById("result0").innerText =
+        "ŠPATNÉ HESLO! Zkus to znovu.";
+    }
 }
 function check1(){
 let a=normalize(document.getElementById("answer1").value);
